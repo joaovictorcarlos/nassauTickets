@@ -7,8 +7,9 @@ export default function Painel({ ultimasChamadas }) {
       ) : (
         <ul style={{ listStyle: 'none', padding: 0, fontSize: '24px' }}>
           {ultimasChamadas.map((senha, index) => (
-            <li key={index} style={{ fontWeight: index === 0 ? 'bold' : 'normal', color: index === 0 ? 'red' : 'black' }}>
-              {senha.id} - Guichê 1 {index === 0 && "(ÚLTIMA CHAMADA)"}
+            <li key={`${senha.id}-${index}`} style={{ fontWeight: index === 0 ? 'bold' : 'normal', color: index === 0 ? 'red' : 'black' }}>
+              <span>{senha.id} - Guichê 1</span>
+              {index === 0 && <span> (ÚLTIMA CHAMADA)</span>}
             </li>
           ))}
         </ul>
